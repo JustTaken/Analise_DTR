@@ -115,6 +115,11 @@ class Render:
 		rows = int(np.ceil(len(data.Es) / self.cols))
 		dpi = 200
 
+		cols = 2
+		rows = int((len(data.Es) + cols - 1) / cols)
+
+		super_fig = plt.figure(figsize=(10, 8), dpi=dpi, constrained_layout=True)
+
 		for i in range(0, len(data.Es)):
 			y = data.Es[i]
 			theta = data.theta[i]
@@ -127,18 +132,30 @@ class Render:
 			n_fit = data.n_fit[i]
 			theta_fit = data.theta_fit[i]
 
-			fig = plt.figure(figsize=(6, 4), dpi=dpi, constrained_layout=True)
+			#fig = plt.figure(figsize=(6, 4), dpi=dpi, constrained_layout=True)
 
-			ax = fig.add_subplot(1, 1, 1)
-			ax.scatter(theta_fit, E, color='red', s = 3, label=f"N = {n}, tm = {tau}")
-			ax.scatter(theta_fit, E_fit, color='blue', s = 3, label=f"N = {n_fit}, tm = {tau_fit}")
+			super_ax = super_fig.add_subplot(rows, cols, i + 1)
+			super_ax.scatter(theta_fit, E, color='red', s = 3, label=f"N = {n}, tm = {tau}")
+			super_ax.scatter(theta_fit, E_fit, color='blue', s = 3, label=f"N = {n_fit}, tm = {tau_fit}")
 
-			ax.set_xlabel(r"$\theta$")
-			ax.set_ylabel(r"$E(\theta)$")
+			super_ax.set_xlabel(r"$\theta$")
+			super_ax.set_ylabel(r"$E(\theta)$")
 
-			ax.legend()
-			fig.savefig(data.path + "_" + paths[i] + ".png")
-			plt.close(fig)
+			super_ax.legend()
+
+			#ax = fig.add_subplot(1, 1, 1)
+			#ax.scatter(theta_fit, E, color='red', s = 3, label=f"N = {n}, tm = {tau}")
+			#ax.scatter(theta_fit, E_fit, color='blue', s = 3, label=f"N = {n_fit}, tm = {tau_fit}")
+
+			#ax.set_xlabel(r"$\theta$")
+			#ax.set_ylabel(r"$E(\theta)$")
+
+			#ax.legend()
+			#fig.savefig(data.path + "_" + paths[i] + ".png")
+			#plt.close(fig)
+
+		super_fig.savefig(data.path + ".png")
+		plt.close(super_fig)
 
 	def save_data(self, data):
 		data_frame = pd.DataFrame({
@@ -277,14 +294,14 @@ render = Render(2)
 # render.save("data/plan_up/01_best", Data("data/plan_up/20_06_26_01.csv", "AM1", [ 1120, 2000 ], converter)) # [ 1120, 2000, 2875, 3756, 4632, 5512, 6390 ] - 1
 
 # render.save("data/plan_plate/01", Data("data/plan_plate/09_06_26_01.csv", "AM1", [ 933, 1815, 2693, 3571, 4448, 5323 ], converter))
-# render.save("data/plan_plate/02", Data("data/plan_plate/10_06_26_02.csv", "AM1", [909, 1784, 2663, 3544, 4423, 5300], converter))
-# render.save("data/plan_plate/03", Data("data/plan_plate/10_06_26_03.csv", "AM1", [434, 1309, 2190, 3069, 3949, 4828, 5676], converter))
-# render.save("data/plan_plate/04", Data("data/plan_plate/10_06_26_04.csv", "AM1", [1155, 2033, 2909, 3793, 4671, 5432], converter))
-# render.save("data/plan_plate/06", Data("data/plan_plate/11_06_26_06.csv", "AM1", [917, 1792, 2668, 3549, 4431, 5290], converter))
-# render.save("data/plan_plate/08", Data("data/plan_plate/11_06_26_08.csv", "AM1", [966, 1843, 2722, 3600, 4479, 5347], converter))
-# render.save("data/plan_plate/10", Data("data/plan_plate/30_03_26_10.csv", "AM1", [49, 461, 873, 1287, 1705, 2115], converter))
-# render.save("data/plan_plate/13", Data("data/plan_plate/30_03_26_13.csv", "AM1", [386, 802, 1218, 1635, 2054, 2471, 2880], converter))
-# render.save("data/plan_plate/14", Data("data/plan_plate/02_04_26_14.csv", "AM1", [352, 766, 1184, 1598, 2018, 2433, 2847, 3255], converter))
+# render.save("data/plan_plate/02", Data("data/plan_plate/10_06_26_02.csv", "AM1", [ 909, 1784, 2663, 3544, 4423, 5300], converter))
+# render.save("data/plan_plate/03", Data("data/plan_plate/10_06_26_03.csv", "AM1", [ 434, 1309, 2190, 3069, 3949, 4828, 5676], converter))
+# render.save("data/plan_plate/04", Data("data/plan_plate/10_06_26_04.csv", "AM1", [ 1155, 2033, 2909, 3793, 4671, 5432], converter))
+# render.save("data/plan_plate/06", Data("data/plan_plate/11_06_26_06.csv", "AM1", [ 917, 1792, 2668, 3549, 4431, 5290], converter))
+# render.save("data/plan_plate/08", Data("data/plan_plate/11_06_26_08.csv", "AM1", [ 966, 1843, 2722, 3600, 4479, 5347], converter))
+# render.save("data/plan_plate/10", Data("data/plan_plate/30_03_26_10.csv", "AM1", [ 49, 461, 873, 1287, 1705, 2115], converter))
+# render.save("data/plan_plate/13", Data("data/plan_plate/30_03_26_13.csv", "AM1", [ 386, 802, 1218, 1635, 2054, 2471, 2880], converter))
+# render.save("data/plan_plate/14", Data("data/plan_plate/02_04_26_14.csv", "AM1", [ 352, 766, 1184, 1598, 2018, 2433, 2847, 3255], converter))
 
 # render.save("data/plan_down/01", Data("data/plan_down/14_06_26_01.csv", "AM1", [ 937, 1823, 2701, 3578, 4456, 5330 ], converter))
 # render.save("data/plan_down/02", Data("data/plan_down/14_06_26_02.csv", "AM1", [ 931, 1810, 2692, 3570, 4442, 5320 ], converter))
@@ -307,41 +324,43 @@ render = Render(2)
 # render.save("data/plan_up/13", Data("data/plan_up/21_06_26_13.csv", "AM1", [ 881, 1755, 2637, 3519, 4392, 5282 ], converter))
 # render.save("data/plan_up/14", Data("data/plan_up/21_06_26_14.csv", "AM1", [ 887, 1771, 2647, 3527, 4406, 5290 ], converter))
 
-# render.save(Data("data/plan_plate/09_06_26_01.csv", "AM1", [ 933, 1815, 2693, 3571, 4448, 5323 ], converter)) # 4
-# render.save(Data("data/plan_down/14_06_26_01.csv", "AM1", [ 937, 1823, 2701, 3578, 4456, 5330 ], converter)) # 4
-# render.save(Data("data/plan_up/20_06_26_01.csv", "AM1", [ 1120, 2000, 2875, 3756, 4632, 5512, 6390 ], converter)) # 1
+#################################################### Intercalated ################################################
 
-# render.save(Data("data/plan_plate/10_06_26_02.csv", "AM1", [909, 1784, 2663, 3544, 4423, 5300], converter)) # 5
-# render.save(Data("data/plan_down/14_06_26_02.csv", "AM1", [ 931, 1810, 2692, 3570, 4442, 5320 ], converter)) # 2
-# render.save(Data("data/plan_up/20_06_26_02.csv", "AM1", [ 890, 1769, 2636, 3531, 4402, 5277 ], converter)) # 5
+render.save(Data("data/plan_plate/09_06_26_01.csv", "AM1", [ 933, 1815, 2693, 3571, 4448, 5323 ], converter)) # 4
+render.save(Data("data/plan_down/14_06_26_01.csv", "AM1", [ 937, 1823, 2701, 3578, 4456, 5330 ], converter)) # 4
+render.save(Data("data/plan_up/20_06_26_01.csv", "AM1", [ 1120, 2000, 2875, 3756, 4632, 5512, 6390 ], converter)) # 1
 
-# render.save(Data("data/plan_plate/10_06_26_03.csv", "AM1", [434, 1309, 2190, 3069, 3949, 4828, 5676], converter)) # 4
-# render.save(Data("data/plan_down/14_06_26_03.csv", "AM1", [ 942, 1824, 2714, 3588, 4474, 5344 ], converter)) # 3
-# render.save(Data("data/plan_up/20_06_26_03.csv", "AM1", [ 895, 1771, 2643, 3519, 4403, 5283 ], converter)) # 5
+render.save(Data("data/plan_plate/10_06_26_02.csv", "AM1", [909, 1784, 2663, 3544, 4423, 5300], converter)) # 5
+render.save(Data("data/plan_down/14_06_26_02.csv", "AM1", [ 931, 1810, 2692, 3570, 4442, 5320 ], converter)) # 2
+render.save(Data("data/plan_up/20_06_26_02.csv", "AM1", [ 890, 1769, 2636, 3531, 4402, 5277 ], converter)) # 5
 
-# render.save(Data("data/plan_plate/10_06_26_04.csv", "AM1", [1155, 2033, 2909, 3793, 4671, 5432], converter)) # 3
-# render.save(Data("data/plan_down/14_06_26_04.csv", "AM1", [ 957, 1839, 2717, 3594, 4468, 5350 ], converter)) # 2
-# render.save(Data("data/plan_up/20_06_26_04.csv", "AM1", [ 866, 1749, 2631, 3498, 4380, 5263 ], converter)) # 4
+render.save(Data("data/plan_plate/10_06_26_03.csv", "AM1", [434, 1309, 2190, 3069, 3949, 4828, 5676], converter)) # 4
+render.save(Data("data/plan_down/14_06_26_03.csv", "AM1", [ 942, 1824, 2714, 3588, 4474, 5344 ], converter)) # 3
+render.save(Data("data/plan_up/20_06_26_03.csv", "AM1", [ 895, 1771, 2643, 3519, 4403, 5283 ], converter)) # 5
 
-# # render.save(Data("data/plan_down/19_06_26_05.csv", "AM1", [ 878, 1768, 2646, 3520, 4394, 5276 ], converter))
+render.save(Data("data/plan_plate/10_06_26_04.csv", "AM1", [1155, 2033, 2909, 3793, 4671, 5432], converter)) # 3
+render.save(Data("data/plan_down/14_06_26_04.csv", "AM1", [ 957, 1839, 2717, 3594, 4468, 5350 ], converter)) # 2
+render.save(Data("data/plan_up/20_06_26_04.csv", "AM1", [ 866, 1749, 2631, 3498, 4380, 5263 ], converter)) # 4
 
-# render.save(Data("data/plan_plate/11_06_26_06.csv", "AM1", [917, 1792, 2668, 3549, 4431, 5290], converter)) # 3
-# render.save(Data("data/plan_down/14_06_26_06.csv", "AM1", [ 902, 1776, 2658, 3535, 4417, 5286 ], converter)) # 2
-# render.save(Data("data/plan_up/20_06_26_06.csv", "AM1", [ 885, 1763, 2641, 3519, 4401, 5267 ], converter)) # 4
+# render.save(Data("data/plan_down/19_06_26_05.csv", "AM1", [ 878, 1768, 2646, 3520, 4394, 5276 ], converter))
 
-# render.save(Data("data/plan_plate/11_06_26_08.csv", "AM1", [966, 1843, 2722, 3600, 4479, 5347], converter)) # 4
-# render.save(Data("data/plan_down/14_06_26_08.csv", "AM1", [ 996, 1880, 2753, 3625, 4505, 5389 ], converter)) # 5
-# render.save(Data("data/plan_up/21_06_26_08.csv", "AM1", [ 944, 1829, 2702, 3587, 4468, 5345 ], converter)) # 3
+render.save(Data("data/plan_plate/11_06_26_06.csv", "AM1", [917, 1792, 2668, 3549, 4431, 5290], converter)) # 3
+render.save(Data("data/plan_down/14_06_26_06.csv", "AM1", [ 902, 1776, 2658, 3535, 4417, 5286 ], converter)) # 2
+render.save(Data("data/plan_up/20_06_26_06.csv", "AM1", [ 885, 1763, 2641, 3519, 4401, 5267 ], converter)) # 4
 
-# render.save(Data("data/plan_plate/30_03_26_10.csv", "AM1", [49, 461, 873, 1287, 1705, 2115], converter)) # 3
-# render.save(Data("data/plan_down/19_06_26_10.csv", "AM1", [ 921, 1795, 2676, 3566, 4447, 5320], converter)) # 3
-# render.save(Data("data/plan_up/21_06_26_10.csv", "AM1", [ 938, 1816, 2694, 3572, 4451, 5329 ], converter)) # 5
+render.save(Data("data/plan_plate/11_06_26_08.csv", "AM1", [966, 1843, 2722, 3600, 4479, 5347], converter)) # 4
+render.save(Data("data/plan_down/14_06_26_08.csv", "AM1", [ 996, 1880, 2753, 3625, 4505, 5389 ], converter)) # 5
+render.save(Data("data/plan_up/21_06_26_08.csv", "AM1", [ 944, 1829, 2702, 3587, 4468, 5345 ], converter)) # 3
 
-# render.save(Data("data/plan_plate/30_03_26_13.csv", "AM1", [386, 802, 1218, 1635, 2054, 2471, 2880], converter)) # 3
-# render.save(Data("data/plan_down/19_06_26_13.csv", "AM1", [ 895, 1774, 2650, 3533, 4412, 5288 ], converter)) # 2
-# render.save(Data("data/plan_up/21_06_26_13.csv", "AM1", [ 881, 1755, 2637, 3519, 4392, 5282 ], converter)) # 3
+render.save(Data("data/plan_plate/30_03_26_10.csv", "AM1", [49, 461, 873, 1287, 1705, 2115], converter)) # 3
+render.save(Data("data/plan_down/19_06_26_10.csv", "AM1", [ 921, 1795, 2676, 3566, 4447, 5320], converter)) # 3
+render.save(Data("data/plan_up/21_06_26_10.csv", "AM1", [ 938, 1816, 2694, 3572, 4451, 5329 ], converter)) # 5
 
-# render.save(Data("data/plan_plate/02_04_26_14.csv", "AM1", [352, 766, 1184, 1598, 2018, 2433, 2847, 3255], converter)) # 4
-# render.save(Data("data/plan_down/19_06_26_14.csv", "AM1", [ 928, 1802, 2687, 3564, 4441, 5310 ], converter)) # 4
-# render.save(Data("data/plan_up/21_06_26_14.csv", "AM1", [ 887, 1771, 2647, 3527, 4406, 5290 ], converter)) # 4
+render.save(Data("data/plan_plate/30_03_26_13.csv", "AM1", [386, 802, 1218, 1635, 2054, 2471, 2880], converter)) # 3
+render.save(Data("data/plan_down/19_06_26_13.csv", "AM1", [ 895, 1774, 2650, 3533, 4412, 5288 ], converter)) # 2
+render.save(Data("data/plan_up/21_06_26_13.csv", "AM1", [ 881, 1755, 2637, 3519, 4392, 5282 ], converter)) # 3
+
+render.save(Data("data/plan_plate/02_04_26_14.csv", "AM1", [352, 766, 1184, 1598, 2018, 2433, 2847, 3255], converter)) # 4
+render.save(Data("data/plan_down/19_06_26_14.csv", "AM1", [ 928, 1802, 2687, 3564, 4441, 5310 ], converter)) # 4
+render.save(Data("data/plan_up/21_06_26_14.csv", "AM1", [ 887, 1771, 2647, 3527, 4406, 5290 ], converter)) # 4
 
